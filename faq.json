@@ -1,0 +1,62 @@
+[
+ {
+  "id": "krs",
+  "pertanyaan": "Bagaimana cara mengisi KRS (Kartu Rencana Studi) secara online?",
+  "jawaban": "Masuk ke portal akademik, buka menu KRS, pilih mata kuliah sesuai batas SKS, simpan, lalu minta persetujuan dosen pembimbing akademik bila diwajibkan."
+ },
+ {
+  "id": "nilai",
+  "pertanyaan": "Kapan nilai akhir semester diumumkan dan di mana saya bisa melihatnya?",
+  "jawaban": "Nilai umumnya dilihat melalui portal akademik setelah dosen mengunggahnya. Jika nilai belum muncul melewati batas waktu, hubungi dosen pengampu atau bagian akademik."
+ },
+ {
+  "id": "jadwal_bentrok",
+  "pertanyaan": "Apa yang harus dilakukan jika jadwal kuliah atau ujian saya bentrok?",
+  "jawaban": "Catat mata kuliah dan jadwal yang bentrok, lalu laporkan ke program studi atau bagian akademik beserta bukti jadwal untuk dicarikan penyesuaian."
+ },
+ {
+  "id": "cuti",
+  "pertanyaan": "Bagaimana prosedur pengajuan cuti akademik?",
+  "jawaban": "Siapkan surat permohonan dan persyaratan yang ditetapkan institusi, ajukan ke program studi/fakultas sebelum batas waktu, dan tunggu persetujuan tertulis."
+ },
+ {
+  "id": "surat_aktif",
+  "pertanyaan": "Bagaimana cara mendapatkan surat keterangan aktif kuliah?",
+  "jawaban": "Ajukan permohonan surat keterangan aktif melalui portal atau loket akademik dengan menyertakan identitas mahasiswa dan keperluan surat."
+ },
+ {
+  "id": "wifi",
+  "pertanyaan": "Bagaimana cara menyambungkan perangkat ke Wi-Fi kampus dan apa yang dilakukan jika gagal login?",
+  "jawaban": "Pilih jaringan kampus, masuk dengan akun mahasiswa, dan pastikan kata sandi benar. Jika tetap gagal, catat lokasi dan pesan kesalahan lalu laporkan ke pengelola layanan TI."
+ },
+ {
+  "id": "pinjam_buku",
+  "pertanyaan": "Bagaimana cara meminjam dan memperpanjang buku di perpustakaan?",
+  "jawaban": "Tunjukkan kartu anggota di meja sirkulasi untuk meminjam; perpanjangan biasanya dapat dilakukan sebelum jatuh tempo melalui petugas atau sistem perpustakaan."
+ },
+ {
+  "id": "lab",
+  "pertanyaan": "Bagaimana prosedur peminjaman alat atau penggunaan laboratorium di luar jadwal praktikum?",
+  "jawaban": "Ajukan izin kepada laboran atau koordinator laboratorium, jelaskan keperluan dan waktu penggunaan, dan patuhi aturan keselamatan laboratorium."
+ },
+ {
+  "id": "legalisir",
+  "pertanyaan": "Bagaimana cara melegalisir ijazah atau transkrip nilai?",
+  "jawaban": "Bawa dokumen asli dan salinannya ke bagian yang melayani legalisir, ikuti persyaratan dan jadwal pengambilan yang ditetapkan institusi."
+ },
+ {
+  "id": "ukt",
+  "pertanyaan": "Bagaimana cara membayar UKT (uang kuliah tunggal) dan memeriksa status pembayaran?",
+  "jawaban": "Pembayaran dilakukan sesuai tagihan dan kanal yang ditetapkan institusi; status dapat diperiksa di portal akademik, simpan bukti bayar untuk verifikasi."
+ },
+ {
+  "id": "keamanan",
+  "pertanyaan": "Bagaimana melaporkan kehilangan barang atau masalah keamanan di area kampus?",
+  "jawaban": "Segera laporkan ke petugas keamanan kampus di lokasi, jelaskan waktu dan tempat kejadian, dan simpan bukti pendukung jika ada."
+ },
+ {
+  "id": "fasilitas",
+  "pertanyaan": "Bagaimana cara melaporkan kerusakan fasilitas kampus seperti proyektor atau AC?",
+  "jawaban": "Catat lokasi dan jenis kerusakan, sertakan foto bila memungkinkan, lalu laporkan ke pengelola sarana dan prasarana atau bagian umum fakultas."
+ }
+]

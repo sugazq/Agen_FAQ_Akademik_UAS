@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agen FAQ Akademik - Agentic Campus</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2433;--mute:#6b7385;--line:#e4e2da;--acc:#1f4fd8;--acc2:#e8eefc;
+--ok:#16794c;--okb:#e3f4ea;--warn:#8a5a00;--warnb:#fdf1d8;--bad:#a1302b;--badb:#fbe6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--card:#1c2029;--ink:#e8eaf0;--mute:#98a0b3;--line:#2d3342;--acc:#7da0ff;--acc2:#222b45;
+--ok:#6fd3a2;--okb:#17332a;--warn:#f0c15f;--warnb:#3a2f14;--bad:#f09a94;--badb:#3d1f1d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+header h1{font-size:26px;margin:0 0 4px;letter-spacing:-.3px}
+header p{margin:0;color:var(--mute)}
+.mode{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;padding:5px 12px;border-radius:99px;background:var(--acc2);color:var(--acc)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+#chat{margin:22px 0 14px;display:flex;flex-direction:column;gap:14px;min-height:120px}
+.msg{max-width:88%;padding:12px 15px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.me{align-self:flex-end;background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(prefers-color-scheme:dark){.me{color:#10131a}}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.s-ok{background:var(--okb);color:var(--ok)}.s-ambigu,.s-konfirmasi,.s-terlalu_pendek,.s-kosong{background:var(--warnb);color:var(--warn)}.s-luar_cakupan{background:var(--badb);color:var(--bad)}
+.match{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.ans{margin:0}
+details{margin-top:10px;font-size:13px;color:var(--mute)}
+summary{cursor:pointer}
+.bar{display:grid;grid-template-columns:1fr 54px;gap:8px;align-items:center;margin-top:6px}
+.bar span.l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{grid-column:1/3;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc)}
+form{display:flex;gap:8px;position:sticky;bottom:12px}
+input{flex:1;padding:13px 15px;font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
+button{padding:0 20px;font:inherit;font-weight:600;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#10131a}}
+button:disabled{opacity:.5;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer;font-weight:400}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+h2{font-size:15px;margin:34px 0 8px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.faq div{padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.faq b{display:block;font-weight:600}
+footer{margin-top:30px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Agen FAQ Akademik</h1>
+  <p>Agentic Campus &middot; Sentence-BERT Bahasa Indonesia (<code>firqaaa/indo-sentence-bert-base</code>)</p>
+  <span class="mode"><span class="dot"></span><span id="modeText">Memeriksa server...</span></span>
+</header>
+
+<div id="chat"></div>
+<div class="chips" id="chips"></div>
+<form id="f"><input id="q" placeholder="Tulis pertanyaan seputar akademik, layanan, atau fasilitas kampus..." autocomplete="off" maxlength="300"><button id="go">Tanya</button></form>
+
+<h2>Cakupan FAQ (12 topik)</h2>
+<div class="faq" id="faq"></div>
+<footer>Agen menjawab bila skor kemiripan &ge; ambang (TAU) dan jarak ke kandidat kedua cukup besar; selain itu meminta klarifikasi atau menolak karena di luar cakupan.</footer>
+</div>
+
+<script>
+const API_URL = (location.protocol.startsWith("http") && !location.hostname.endsWith("claudeusercontent.com")) ? "/api/tanya" : "";
+const FAQ = [{"id": "krs", "pertanyaan": "Bagaimana cara mengisi KRS (Kartu Rencana Studi) secara online?", "jawaban": "Masuk ke portal akademik, buka menu KRS, pilih mata kuliah sesuai batas SKS, simpan, lalu minta persetujuan dosen pembimbing akademik bila diwajibkan."}, {"id": "nilai", "pertanyaan": "Kapan nilai akhir semester diumumkan dan di mana saya bisa melihatnya?", "jawaban": "Nilai umumnya dilihat melalui portal akademik setelah dosen mengunggahnya. Jika nilai belum muncul melewati batas waktu, hubungi dosen pengampu atau bagian akademik."}, {"id": "jadwal_bentrok", "pertanyaan": "Apa yang harus dilakukan jika jadwal kuliah atau ujian saya bentrok?", "jawaban": "Catat mata kuliah dan jadwal yang bentrok, lalu laporkan ke program studi atau bagian akademik beserta bukti jadwal untuk dicarikan penyesuaian."}, {"id": "cuti", "pertanyaan": "Bagaimana prosedur pengajuan cuti akademik?", "jawaban": "Siapkan surat permohonan dan persyaratan yang ditetapkan institusi, ajukan ke program studi/fakultas sebelum batas waktu, dan tunggu persetujuan tertulis."}, {"id": "surat_aktif", "pertanyaan": "Bagaimana cara mendapatkan surat keterangan aktif kuliah?", "jawaban": "Ajukan permohonan surat keterangan aktif melalui portal atau loket akademik dengan menyertakan identitas mahasiswa dan keperluan surat."}, {"id": "wifi", "pertanyaan": "Bagaimana cara menyambungkan perangkat ke Wi-Fi kampus dan apa yang dilakukan jika gagal login?", "jawaban": "Pilih jaringan kampus, masuk dengan akun mahasiswa, dan pastikan kata sandi benar. Jika tetap gagal, catat lokasi dan pesan kesalahan lalu laporkan ke pengelola layanan TI."}, {"id": "pinjam_buku", "pertanyaan": "Bagaimana cara meminjam dan memperpanjang buku di perpustakaan?", "jawaban": "Tunjukkan kartu anggota di meja sirkulasi untuk meminjam; perpanjangan biasanya dapat dilakukan sebelum jatuh tempo melalui petugas atau sistem perpustakaan."}, {"id": "lab", "pertanyaan": "Bagaimana prosedur peminjaman alat atau penggunaan laboratorium di luar jadwal praktikum?", "jawaban": "Ajukan izin kepada laboran atau koordinator laboratorium, jelaskan keperluan dan waktu penggunaan, dan patuhi aturan keselamatan laboratorium."}, {"id": "legalisir", "pertanyaan": "Bagaimana cara melegalisir ijazah atau transkrip nilai?", "jawaban": "Bawa dokumen asli dan salinannya ke bagian yang melayani legalisir, ikuti persyaratan dan jadwal pengambilan yang ditetapkan institusi."}, {"id": "ukt", "pertanyaan": "Bagaimana cara membayar UKT (uang kuliah tunggal) dan memeriksa status pembayaran?", "jawaban": "Pembayaran dilakukan sesuai tagihan dan kanal yang ditetapkan institusi; status dapat diperiksa di portal akademik, simpan bukti bayar untuk verifikasi."}, {"id": "keamanan", "pertanyaan": "Bagaimana melaporkan kehilangan barang atau masalah keamanan di area kampus?", "jawaban": "Segera laporkan ke petugas keamanan kampus di lokasi, jelaskan waktu dan tempat kejadian, dan simpan bukti pendukung jika ada."}, {"id": "fasilitas", "pertanyaan": "Bagaimana cara melaporkan kerusakan fasilitas kampus seperti proyektor atau AC?", "jawaban": "Catat lokasi dan jenis kerusakan, sertakan foto bila memungkinkan, lalu laporkan ke pengelola sarana dan prasarana atau bagian umum fakultas."}];
+const CONTOH = ["Gimana cara ngisi rencana studi online?","nilai semester kapan keluar?","gagal login jaringan nirkabel kampus","AC ruang kuliah tidak dingin, mau lapor","Bagaimana cara memasak rendang?","Saya ada masalah"];
+
+/* ---------- Mode demo offline: TF-IDF n-gram karakter (BUKAN model transformer) ---------- */
+const STOP = new Set("bagaimana cara yang dan di ke atau apa saya untuk dengan jika kapan mana dari ini itu bisa harus dilakukan secara".split(" "));
+function grams(t){const g=[];t.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w&&!STOP.has(w)).forEach(w=>{const s="#"+w+"#";for(let i=0;i<=s.length-3;i++)g.push(s.slice(i,i+3));});return g;}
+const docs=FAQ.map(f=>grams(f.pertanyaan+" "+f.jawaban));
+const df={};docs.forEach(d=>new Set(d).forEach(x=>df[x]=(df[x]||0)+1));
+const idf=x=>Math.log((1+docs.length)/(1+(df[x]||0)))+1;
+function vec(g){const v={};g.forEach(x=>v[x]=(v[x]||0)+1);let n=0;for(const k in v){v[k]*=idf(k);n+=v[k]*v[k];}n=Math.sqrt(n)||1;for(const k in v)v[k]/=n;return v;}
+const dv=docs.map(vec);
+const cos=(a,b)=>{let s=0;for(const k in a)if(b[k])s+=a[k]*b[k];return s;};
+const TAU_OFF=0.15, MARGIN_OFF=0.02;
+function demoOffline(q){
+  const h={input:q,status:null,faq:null,skor:null,kandidat:[],jawaban:"",pesan:""};
+  if(!q.trim()){h.status="kosong";h.pesan="Pertanyaan kosong. Silakan tulis pertanyaan Anda.";return h;}
+  if((q.match(/[A-Za-z]{2,}/g)||[]).length<2){h.status="terlalu_pendek";h.pesan="Pertanyaan terlalu singkat. Mohon jelaskan lebih rinci.";return h;}
+  const qv=vec(grams(q));
+  const s=FAQ.map((f,i)=>({id:f.id,pertanyaan:f.pertanyaan,skor:+cos(qv,dv[i]).toFixed(3)})).sort((a,b)=>b.skor-a.skor);
+  h.kandidat=s.slice(0,3);h.skor=s[0].skor;
+  if(s[0].skor<TAU_OFF){h.status="luar_cakupan";h.pesan="Pertanyaan ini tampaknya di luar cakupan FAQ agen. Silakan hubungi layanan informasi kampus.";}
+  else if(s[0].skor-s[1].skor<MARGIN_OFF){h.status="ambigu";h.pesan=`Pertanyaan bisa terkait '${s[0].id}' atau '${s[1].id}'. Mohon perjelas.`;}
+  else{const f=FAQ.find(x=>x.id===s[0].id);h.status="ok";h.faq=f.id;h.jawaban=f.jawaban;h.pesan=`Pertanyaan paling mirip dengan FAQ: "${f.pertanyaan}"`;}
+  return h;
+}
+
+/* ---------- UI ---------- */
+let backend=false;
+const $=id=>document.getElementById(id);
+const LABEL={ok:"Dijawab",konfirmasi:"Mungkin maksud Anda",ambigu:"Perlu klarifikasi",luar_cakupan:"Di luar cakupan",terlalu_pendek:"Terlalu singkat",kosong:"Kosong"};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function add(html,cls){const d=document.createElement("div");d.className="msg "+(cls||"");d.innerHTML=html;$("chat").appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});}
+function render(h){
+  let x=`<span class="badge s-${h.status}">${LABEL[h.status]}${h.skor!=null?" &middot; skor "+h.skor:""}</span>`;
+  if(h.koreksi&&h.koreksi.length)x+=`<div class="match">Diasumsikan salah ketik: ${h.koreksi.map(k=>esc(k[0])+" &rarr; <b>"+esc(k[1])+"</b>").join(", ")}<br>Dibaca sebagai: <i>${esc(h.input_terkoreksi||"")}</i></div>`;
+  x+=`<div class="match">${esc(h.pesan)}</div>`;
+  if(h.jawaban)x+=`<p class="ans">${esc(h.jawaban)}</p>`;
+  if(h.kandidat.length){x+=`<details><summary>Kandidat FAQ teratas</summary>`+h.kandidat.map(k=>`<div class="bar"><span class="l">${esc(k.id)} &mdash; ${esc(k.pertanyaan)}</span><span>${k.skor.toFixed(3)}</span><div class="track"><i style="width:${Math.max(0,Math.min(100,k.skor*100))}%"></i></div></div>`).join("")+`</details>`;}
+  add(x);
+}
+async function tanya(q){
+  add(esc(q),"me");$("go").disabled=true;
+  try{
+    let h;
+    if(backend){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pertanyaan:q})});h=await r.json();}
+    else h=demoOffline(q);
+    render(h);
+  }catch(e){add("Terjadi kesalahan: "+esc(e.message));}
+  $("go").disabled=false;
+}
+$("f").onsubmit=e=>{e.preventDefault();const q=$("q").value;$("q").value="";tanya(q);};
+CONTOH.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.onclick=()=>tanya(c);$("chips").appendChild(b);});
+$("faq").innerHTML=FAQ.map(f=>`<div><b>${esc(f.pertanyaan)}</b>${esc(f.jawaban)}</div>`).join("");
+(async()=>{
+  if(API_URL){try{const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pertanyaan:"cek koneksi server"})});if(r.ok)backend=true;}catch(e){}}
+  $("modeText").textContent=backend?"Mode model: Sentence-BERT (server Flask aktif)":"Mode demo offline: pencocokan n-gram karakter (tanpa model transformer)";
+  add(`<span class="badge s-ok">Agen siap</span><div class="match">Silakan ajukan pertanyaan dalam bahasa Indonesia bebas, atau klik salah satu contoh di bawah.</div>`);
+})();
+</script>
+</body>
+</html>
